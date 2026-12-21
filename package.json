@@ -1,0 +1,21 @@
+{
+  "name": "registration-page",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A registration page with a validated Express API, hashed password storage and a Vite-built client.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  }
+}
