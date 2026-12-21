@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Create your free account in under a minute." />
+    <title>Create your account</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+    <main class="page">
+      <div class="card">
+        <aside class="pitch">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.2 4.2L19 7" />
+              </svg>
+            </span>
+            <span class="brand-name">AppJet</span>
+          </div>
+          <h2 class="pitch-title">Start building in<br />under a minute.</h2>
+          <p class="pitch-text">
+            One account unlocks your whole workspace — no credit card, no setup calls.
+          </p>
+          <ul class="benefits">
+            <li>
+              <span class="tick" aria-hidden="true">✓</span>
+              Free forever plan for side projects
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true">✓</span>
+              Deploy from Git in a single click
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true">✓</span>
+              Cancel or export your data anytime
+            </li>
+          </ul>
+          <p class="pitch-foot">Already have an account? <span class="link-look">Sign in</span></p>
+        </aside>
+
+        <section class="panel">
+          <form id="register-form" class="form" novalidate>
+            <header class="form-head">
+              <h1>Create your account</h1>
+              <p class="subhead">It only takes a minute.</p>
+            </header>
+
+            <div id="form-alert" class="alert" role="alert" hidden></div>
+
+            <div class="field">
+              <label for="name">Full name</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Ada Lovelace"
+                aria-describedby="name-error"
+                required
+              />
+              <p class="field-error" id="name-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email address</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                inputmode="email"
+                placeholder="you@example.com"
+                aria-describedby="email-error"
+                required
+              />
+              <p class="field-error" id="email-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="input-wrap">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="At least 8 characters"
+                  aria-describedby="password-error password-meter"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle"
+                  id="toggle-password"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  Show
+                </button>
+              </div>
+              <div class="meter" id="password-meter" aria-live="polite">
+                <span class="meter-bar" data-level="1"></span>
+                <span class="meter-bar" data-level="2"></span>
+                <span class="meter-bar" data-level="3"></span>
+                <span class="meter-bar" data-level="4"></span>
+                <span class="meter-label" id="meter-label">Use 8+ characters with letters and numbers</span>
+              </div>
+              <p class="field-error" id="password-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="passwordConfirm">Confirm password</label>
+              <div class="input-wrap">
+                <input
+                  id="passwordConfirm"
+                  name="passwordConfirm"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="Repeat your password"
+                  aria-describedby="passwordConfirm-error"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle"
+                  id="toggle-password-confirm"
+                  aria-label="Show password confirmation"
+                  aria-pressed="false"
+                >
+                  Show
+                </button>
+              </div>
+              <p class="field-error" id="passwordConfirm-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field field-check">
+              <label class="check" for="terms">
+                <input id="terms" name="terms" type="checkbox" aria-describedby="terms-error" />
+                <span>I agree to the Terms of Service and Privacy Policy.</span>
+              </label>
+              <p class="field-error" id="terms-error" role="alert" hidden></p>
+            </div>
+
+            <button type="submit" class="submit" id="submit-button">
+              <span class="submit-label">Create account</span>
+              <span class="spinner" aria-hidden="true" hidden></span>
+            </button>
+
+            <p class="footnote">Your password is hashed with scrypt before it is ever stored.</p>
+          </form>
+
+          <div id="success" class="success" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12.5l5 5L20 6.5" />
+              </svg>
+            </div>
+            <h1 id="success-title">You're in!</h1>
+            <p class="success-text">
+              We created your account for <strong id="success-email"></strong>. Keep an eye on your inbox
+              for the next steps.
+            </p>
+            <dl class="summary" id="summary"></dl>
+            <button type="button" class="submit ghost" id="register-another">Register another account</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
